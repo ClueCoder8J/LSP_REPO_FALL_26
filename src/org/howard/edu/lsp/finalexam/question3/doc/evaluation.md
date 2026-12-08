@@ -1,0 +1,7 @@
+## Design Deficiencies
+1. Violates the Single Responsibility Principle (low cohesion). processReservation() does pricing, discount calculation, console output, file persistence, notification, and timestamp logging. These are six reasons to change in one method. 
+2. Violates the Open/Closed Principle. The if/else chains on facilityType and requesterType mean that adding a facility (e.g., "LAB") or requester type (e.g., "ALUMNI") requires editing existing, tested code. 
+3. Poor encapsulation. All fields are public, so any class can change hours or facilityType and bypass validation. The data has no behavior of its own. 
+4. Type codes as Strings instead of polymorphism. facilityType and requesterType are strings checked with equals. Behavior that belongs to a facility (its rate) or requester (its discount) lives in the processor, which is a missing-abstraction smell. 
+5. Violates the Dependency Inversion Principle (high coupling). The class depends directly on concrete details: FileWriter, reservations.txt, and System.out. Storage or notification (e.g., a database or real email) cannot change without rewriting this class, and the class cannot be tested in isolation. 
+6. Procedural "God class" design. One class holds the data and all the logic, and no objects model the domain concepts (Facility, Requester, Reservation).

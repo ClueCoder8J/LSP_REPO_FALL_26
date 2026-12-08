@@ -1,0 +1,6 @@
+## Improvements
+- Single responsibility (fixes #1, #6): Each card has one purpose. ReservationService only coordinates, PricingPolicy only prices, FileReservationRepository only stores, and ConsoleNotificationService only notifies. 
+- Open/Closed and polymorphism (fixes #2, #4): Each if/else branch in the original became a card: Classroom, ConferenceRoom, Auditorium, Student, Faculty, GeneralRequester. A new facility or requester type is a new subclass that supplies its own rate or discount. PricingPolicy and ReservationService stay unchanged. 
+- Encapsulation (fixes #3): Reservation, Facility, and Requester own their data and expose behavior, so validation lives in one place. 
+- Dependency inversion and low coupling (fixes #5): ReservationService collaborates only with the ReservationRepository and NotificationService interfaces. FileWriter and System.out are isolated in FileReservationRepository and ConsoleNotificationService. Switching to a database or real email means adding a new implementation, and tests can use a stub. 
+- Functionality is preserved: The same pricing, file record, and confirmation output still happen, now through collaborating objects.
